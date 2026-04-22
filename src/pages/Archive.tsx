@@ -10,17 +10,16 @@ function Archive({ notes, setNotes }: ArchiveProps) {
   const archived = notes.filter((n) => n.isArchived && !n.isTrashed);
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-6xl">
       <h2 className="text-xl font-bold pt-4 mb-6">Archive</h2>
 
-      {/* 👇 APPLY GRID HERE */}
-      <div className="flex flex-wrap gap-4 justify-start mb-4">
+      <div className="grid grid-cols-1 gap-4 mb-4 sm:grid-cols-2 xl:grid-cols-3">
         {archived.map((note) => (
-          <NoteCard 
-            key={note.id} 
-            note={note} 
-            setNotes={setNotes} 
-            type="archive" 
+          <NoteCard
+            key={note.id}
+            note={note}
+            setNotes={setNotes}
+            type="archive"
           />
         ))}
       </div>
