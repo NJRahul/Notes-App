@@ -1,21 +1,27 @@
 import { useState } from "react";
 import NoteForm from "../components/NoteForm";
 import NoteCard from "../components/NoteCard";
+import type { Note, SetNotes } from "../types";
 
-function Notes({ notes, setNotes }) {
+type NotesProps = {
+  notes: Note[];
+  setNotes: SetNotes;
+};
+
+function Notes({ notes, setNotes }: NotesProps) {
   const [search, setSearch] = useState("");
   const [tagFilter, setTagFilter] = useState("");
 
   const filteredNotes = notes
-    .filter(n => !n.isArchived && !n.isTrashed)
-    .filter(n =>
+    .filter((n) => !n.isArchived && !n.isTrashed)
+    .filter((n) =>
       n.title.toLowerCase().includes(search.toLowerCase()) ||
       n.content.toLowerCase().includes(search.toLowerCase())
     )
-    .filter(n =>
+    .filter((n) =>
       tagFilter ? n.tags.includes(tagFilter) : true
     )
-    .sort((a, b) => b.isPinned - a.isPinned);
+    .sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
 
   return (
     <div>
@@ -29,7 +35,7 @@ function Notes({ notes, setNotes }) {
       <NoteForm setNotes={setNotes} />
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-        {filteredNotes.map(note => (
+        {filteredNotes.map((note) => (
           <NoteCard key={note.id} note={note} setNotes={setNotes} />
         ))}
       </div>

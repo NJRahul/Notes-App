@@ -1,7 +1,13 @@
 import NoteCard from "../components/NoteCard";
+import type { Note, SetNotes } from "../types";
 
-function Archive({ notes, setNotes }) {
-  const archived = notes.filter(n => n.isArchived && !n.isTrashed);
+type ArchiveProps = {
+  notes: Note[];
+  setNotes: SetNotes;
+};
+
+function Archive({ notes, setNotes }: ArchiveProps) {
+  const archived = notes.filter((n) => n.isArchived && !n.isTrashed);
 
   return (
     <div>
@@ -9,7 +15,7 @@ function Archive({ notes, setNotes }) {
 
       {/* 👇 APPLY GRID HERE */}
       <div className="flex flex-wrap gap-4 justify-start mb-4">
-        {archived.map(note => (
+        {archived.map((note) => (
           <NoteCard 
             key={note.id} 
             note={note} 

@@ -1,13 +1,16 @@
-function NoteCard({ note, setNotes, type }) {
+import type { Note, SetNotes } from "../types";
 
-  const updateNote = (updates) => {
-    setNotes(prev =>
-      prev.map(n => n.id === note.id ? { ...n, ...updates } : n)
+type NoteCardProps = {
+  note: Note;
+  setNotes: SetNotes;
+  type?: "archive";
+};
+
+function NoteCard({ note, setNotes, type }: NoteCardProps) {
+  const updateNote = (updates: Partial<Note>) => {
+    setNotes((prev) =>
+      prev.map((n) => (n.id === note.id ? { ...n, ...updates } : n))
     );
-  };
-
-  const deleteNote = () => {
-    updateNote({ isTrashed: true });
   };
 
   return (
@@ -15,7 +18,7 @@ function NoteCard({ note, setNotes, type }) {
       <h3 className="font-bold text-lg">{note.title}</h3>
       <p className="text-sm text-gray-600">{note.content}</p>
       <div className="flex gap-1 flex-wrap mt-2">
-        {note.tags.map((tag, index) => (
+        {note.tags.map((tag: string, index: number) => (
           <span
             key={index}
             className="bg-[#E0F3FF] inline-block border-1 border-[#5DC1FF] text-xs text-[#5DC1FF] pr-2 pl-2 py-1 rounded-[12px] mt-2">

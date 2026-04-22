@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { v4 as uuid } from "uuid";
+import type { FormEvent } from "react";
+import type { Note, SetNotes } from "../types";
 
-function NoteForm({ setNotes }) {
+type NoteFormProps = {
+  setNotes: SetNotes;
+};
+
+function NoteForm({ setNotes }: NoteFormProps) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tags, setTags] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const newNote = {
+    const newNote: Note = {
       id: uuid(),
       title,
       content,
@@ -23,7 +29,7 @@ function NoteForm({ setNotes }) {
       createdAt: Date.now()
     };
 
-    setNotes(prev => [newNote, ...prev]);
+    setNotes((prev) => [newNote, ...prev]);
 
     setTitle("");
     setContent("");
